@@ -6,6 +6,7 @@
         <div class="flex justify-between h-16">
 
             <x-nav-link href="/">Home</x-nav-link>
+            <x-nav-link :href="route('status')">Status</x-nav-link>
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">

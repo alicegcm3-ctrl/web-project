@@ -52,6 +52,15 @@ class User extends Authenticatable
 
     //Ralacion
 
+    public function isRelated(User $user)
+    {
+        if(auth()->user()->id === $user->id)
+        {
+            return true;
+        }
+        return $this->from()->where('to_id',$user->id)->exists() || $this->to()->where('from_id',$user->id)->exists();
+    }
+
     public function from(){
         return $this->belongsToMany(User::class,'friends','from_id','to_id');//from quien inicia amistad, to quien recibe
     }
@@ -62,11 +71,26 @@ class User extends Authenticatable
 
     //Friends
 
+    public function friends()
+    {
+        return $this->friendsFrom->merge($this->friendsTo);
+    }
+
     public function friendsFrom(){
         return $this->from()->wherePivot('accepted',true);
     }
     
     public function friendsTo(){
         return $this->to()->wherePivot('accepted',true);
+    }
+
+    //Friends request
+
+    public function pendingFrom(){
+        return $this->from()->wherePivot('accepted',false);
+    }
+    
+    public function pendingTo(){
+        return $this->to()->wherePivot('accepted',false);
     }
 }

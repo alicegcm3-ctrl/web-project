@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('from_id')->constrained('users')->onDelete('cascade');//from_if es FK de la tabla users
             $table->foreignId('to_id')->constrained('users')->onDelete('cascade');//toid FK de la tabla users
             $table->boolean('accepted')->default(false);
-            $table->timestamps();
+           // $table->timestamps();
         });
     }
 
